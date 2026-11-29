@@ -355,6 +355,35 @@ class JenkinsRunner(CIRunner):
 
         return LogChunk(text=text, next_start=end, more=more)
 
+    def log_size(self, job: str, number: int, node: Optional[str] = None) -> int:
+        """The length in bytes of the console as it stands, from the `X-Text-Size` Jenkins answers a one-byte read with; of a stage or step, its `wfapi/log` text."""
+        base = self._build(job, number)
+
+        if node:
+            data = (
+                self._json(
+                    f"{base}/execution/node/{urllib.parse.quote(str(node), safe='')}/wfapi/log",
+                    f"node {node} of build {number} of {job!r}",
+                )
+                or {}
+            )
+
+            return len(str(data.get("text") or "").encode())
+
+        try:
+            _, headers, _ = self.http.read_bytes(
+                f"{base}/logText/progressiveText", {"start": 0}, 1
+            )
+        except ActionPlatformError as e:
+            raise ProviderError(str(e)) from e
+
+        size = headers.get("x-text-size")
+
+        if size is None:
+            raise NotImplementedError("jenkins did not say the console's size")
+
+        return int(size)
+
     def tests(self, job: str, number: int) -> Optional[TestReport]:
         res = self._send("GET", f"{self._build(job, number)}/testReport/api/json")
 

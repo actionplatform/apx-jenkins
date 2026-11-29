@@ -249,6 +249,20 @@ class LargeConsole(unittest.TestCase):
 
         self.assertEqual((chunk.text, chunk.next_start, chunk.more), ("", 4, True))
 
+    def test_the_console_size_is_read_without_reading_the_console(self):
+        self.fake.run("team/app", 23, None, [], ["a" * 99] * 500)
+
+        before = self.fake.read
+        size = self.ci.log_size("team/app", 23)
+
+        self.assertEqual(size, 100 * 500)
+        self.assertLessEqual(self.fake.read - before, 2)
+
+    def test_a_stage_size_is_its_log_length(self):
+        self.fake.stage("team/app", 20, "31", "Small", "SUCCESS", log="12345\n")
+
+        self.assertEqual(self.ci.log_size("team/app", 20, "31"), 6)
+
     def test_a_stage_log_is_windowed_too(self):
         self.fake.stage("team/app", 20, "30", "Big", "SUCCESS", log="line\n" * 1000)
 
