@@ -34,7 +34,7 @@ from apx_jenkins.client import JenkinsHttp, connection, job_path, window
 
 BUILD = (
     "number,result,building,timestamp,duration,url,displayName,"
-    "actions[lastBuiltRevision[SHA1,branch[name]],"
+    "actions[lastBuiltRevision[SHA1,branch[name]],remoteUrls,"
     "causes[shortDescription,userId],parameters[name,value]],"
     "changeSets[items[commitId,msg,author[fullName]]],"
     "changeSet[items[commitId,msg,author[fullName]]]"
@@ -69,6 +69,21 @@ def _job_of(url: str) -> Optional[str]:
     return "/".join(urllib.parse.unquote(n) for n in names) or None
 
 
+def _repo_key(url: str) -> str:
+    text = (url or "").strip().lower().removesuffix("/").removesuffix(".git")
+    text = text.split("://", 1)[-1].rsplit("@", 1)[-1]
+
+    return text.replace(":", "/", 1) if "://" not in (url or "") else text
+
+
+def _same_repo(urls: list[str], repo: str) -> bool:
+    wanted = repo.strip().lower().strip("/").removesuffix(".git")
+
+    return bool(wanted) and any(
+        _repo_key(u).endswith(f"/{wanted}") or _repo_key(u) == wanted for u in urls
+    )
+
+
 def _branch(name: Optional[str]) -> Optional[str]:
     if not name:
         return None
@@ -89,6 +104,7 @@ class JenkinsRunner(CIRunner):
         token (str): the user's API token.
         username (str): the user the token belongs to.
         http (JenkinsHttp): the connection to use instead of one built from the three.
+        repo (str): the app's repository, `owner/name`; a run's revision is the one built from it.
     """
 
     name = "jenkins"
@@ -99,11 +115,13 @@ class JenkinsRunner(CIRunner):
         token: Optional[str] = None,
         username: Optional[str] = None,
         http: Optional[JenkinsHttp] = None,
+        repo: Optional[str] = None,
     ) -> None:
         if http is None and not base_url:
             raise ProviderError("jenkins needs a base_url")
 
         self.http = http or connection(base_url, username or "", token or "")
+        self.repo = repo or ""
         self._builds: dict[str, int] = {}
 
     def _send(self, method: str, path: str, **kwargs: Any) -> Response:
@@ -149,9 +167,8 @@ class JenkinsRunner(CIRunner):
 
         return self._run(data or {})
 
-    @staticmethod
-    def _run(build: dict) -> Run:
-        sha = branch = None
+    def _run(self, build: dict) -> Run:
+        revisions: list[tuple[Optional[str], Optional[str], list[str]]] = []
         params: dict[str, str] = {}
         causes: list[Cause] = []
 
@@ -159,9 +176,14 @@ class JenkinsRunner(CIRunner):
             revision = action.get("lastBuiltRevision") or {}
 
             if revision:
-                sha = revision.get("SHA1") or sha
                 names = revision.get("branch") or []
-                branch = (names[0].get("name") if names else None) or branch
+                revisions.append(
+                    (
+                        revision.get("SHA1"),
+                        names[0].get("name") if names else None,
+                        [str(u) for u in action.get("remoteUrls") or []],
+                    )
+                )
 
             for cause in action.get("causes") or []:
                 if cause.get("shortDescription"):
@@ -184,7 +206,11 @@ class JenkinsRunner(CIRunner):
             for item in change_set.get("items") or []
         ]
 
-        branch = _branch(branch)
+        chosen = next(
+            (r for r in revisions if _same_repo(r[2], self.repo)),
+            revisions[0] if revisions else (None, None, []),
+        )
+        sha, branch = chosen[0], _branch(chosen[1])
 
         if build.get("building"):
             status = "running"

@@ -67,6 +67,7 @@ class FakeJenkins(JenkinsHttp):
         branch: str = "refs/remotes/origin/main",
         params: dict[str, str] | None = None,
         changes: list[tuple[str, str, str]] = (),
+        revisions: list[tuple[str, str, str]] | None = None,
     ) -> None:
         actions: list[dict] = [
             {
@@ -85,10 +86,14 @@ class FakeJenkins(JenkinsHttp):
                 ],
             },
             {},
-            {
-                "_class": "hudson.plugins.git.util.BuildData",
-                "lastBuiltRevision": {"SHA1": sha, "branch": [{"name": branch}]},
-            },
+            *[
+                {
+                    "_class": "hudson.plugins.git.util.BuildData",
+                    "lastBuiltRevision": {"SHA1": rev, "branch": [{"name": name}]},
+                    "remoteUrls": [url] if url else [],
+                }
+                for rev, name, url in revisions or [(sha, branch, "")]
+            ],
             {},
             {"_class": "org.jenkinsci.plugins.workflow.cps.EnvActionImpl"},
         ]
