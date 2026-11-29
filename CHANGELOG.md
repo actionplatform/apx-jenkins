@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.3 — 2026-11-29
+
+### Features
+- **runner:** tell a build log's size from X-Text-Size (#16)
+
 ## v0.2.2 — 2026-11-28
 
 ### Bug Fixes
