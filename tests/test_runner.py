@@ -54,6 +54,62 @@ class Runs(unittest.TestCase):
         )
         self.assertEqual(run.url, f"{BASE}/job/team/job/app/7/")
 
+    def test_the_revision_of_the_apps_repository_wins_over_the_library(self):
+        library = (
+            "5128889",
+            "refs/remotes/origin/main",
+            "https://github.com/acme/devops.git",
+        )
+        app = ("3936209", "refs/tags/v0.21.1", "https://github.com/acme/mcp.git")
+
+        for order in ([library, app], [app, library]):
+            fake = FakeJenkins()
+            fake.job("mcp", "blue")
+            fake.run("mcp", 45, None, [], [], revisions=order)
+            run = JenkinsRunner(http=fake, repo="acme/mcp").run("mcp", 45)
+
+            self.assertEqual((run.sha, run.branch), ("3936209", "tags/v0.21.1"))
+
+    def test_a_ssh_remote_matches_the_repository(self):
+        fake = FakeJenkins()
+        fake.job("mcp", "blue")
+        fake.run(
+            "mcp",
+            1,
+            "SUCCESS",
+            [],
+            [],
+            revisions=[
+                ("1", "refs/remotes/origin/main", "https://github.com/acme/devops.git"),
+                ("2", "refs/heads/release", "git@github.com:Acme/mcp.git"),
+            ],
+        )
+
+        run = JenkinsRunner(http=fake, repo="acme/mcp").run("mcp", 1)
+
+        self.assertEqual((run.sha, run.branch), ("2", "release"))
+
+    def test_without_a_matching_remote_the_first_revision_is_kept(self):
+        fake = FakeJenkins()
+        fake.job("mcp", "blue")
+        revisions = [
+            ("1", "refs/remotes/origin/main", "https://github.com/acme/devops.git"),
+            ("2", "refs/tags/v1", "https://github.com/acme/mcp.git"),
+        ]
+        fake.run("mcp", 1, "SUCCESS", [], [], revisions=revisions)
+
+        for repo in ("", "acme/other"):
+            run = JenkinsRunner(http=fake, repo=repo).run("mcp", 1)
+
+            self.assertEqual((run.sha, run.branch), ("1", "main"))
+
+    def test_the_repository_reaches_the_runner_from_the_factory(self):
+        ci = build_ci_runner(
+            "jenkins", base_url=BASE, token="t", username="u", repo="acme/mcp"
+        )
+
+        self.assertEqual(ci.repo, "acme/mcp")
+
     def test_a_cause_without_a_user(self):
         self.assertEqual(
             self.ci.run("team/app", 8).causes, [Cause("Started by timer", None)]
