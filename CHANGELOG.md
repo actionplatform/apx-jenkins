@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.2 — 2026-11-28
+
+### Bug Fixes
+- **runner:** a run's branch is the revision of the app's repository, not the pipeline library's (#13)
+
 ## v0.2.1 — 2026-11-28
 
 ### Documentation
