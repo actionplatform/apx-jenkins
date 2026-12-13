@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Rules an AI agent (or a new contributor) follows in this repository.
+Rules an agent or a contributor follows in this repository.
 
 ## What this is
 
@@ -23,3 +23,7 @@ Rules an AI agent (or a new contributor) follows in this repository.
 ## Release
 
 `action-platform release <level>`; the tag publishes to PyPI; then a PR to `plugins-index` with the new `latest`.
+
+## No AI references
+
+Never mention AI or AI tools in commit messages, pull request or issue text, code, comments, documentation, templates or skills: no Claude, Claude Code, Codex, Gemini, ChatGPT, Copilot, no `Co-Authored-By` trailer for an AI, no "Generated with", no "AI-assisted" badge.
