@@ -29,10 +29,10 @@ def build(
     number: int = typer.Argument(0, help="Build number; the last when 0"),
 ) -> None:
     """One build, as `action-platform ci run`; its console is `action-platform ci log`."""
-    ci_cmd.run(job, number, SLUG)
+    ci_cmd.run(job, number, SLUG, "")
 
 
 @app.command("queue")
 def queue() -> None:
     """What waits in the build queue and why, as `action-platform ci queue`."""
-    ci_cmd.queue(SLUG)
+    ci_cmd.queue(SLUG, "")
