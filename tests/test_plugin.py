@@ -10,11 +10,12 @@ from action_platform.plugins import Loaded, Plugins, PluginState, registry
 from action_platform.plugins.options import FileOptions
 from typer.testing import CliRunner
 
-from apx_jenkins import JenkinsPlugin, cli
-from apx_jenkins.access import JenkinsProvider
-from apx_jenkins.client import JenkinsError
-from apx_jenkins.settings import connect, setting
-from tests.test_client import world
+from apx_jenkins import JenkinsPlugin
+from apx_jenkins.access.access import JenkinsProvider
+from apx_jenkins.client.client import JenkinsError
+from apx_jenkins.client.settings import connect, setting
+from apx_jenkins.tools import cli
+from tests.client.test_client import world
 
 ENV = {
     "AP_JENKINS_URL": "https://jenkins.example.com",
@@ -101,8 +102,8 @@ class Surface(Store):
         self.addCleanup(registry.reset)
         fake = world()
         for target in (
-            "apx_jenkins.settings.connection",
-            "apx_jenkins.runner.connection",
+            "apx_jenkins.client.settings.connection",
+            "apx_jenkins.runner.runner.connection",
         ):
             patch = mock.patch(target, lambda *a: fake)
             patch.start()
@@ -169,8 +170,8 @@ class Commands(Store):
         super().setUp()
         fake = world()
         for target in (
-            "apx_jenkins.settings.connection",
-            "apx_jenkins.runner.connection",
+            "apx_jenkins.client.settings.connection",
+            "apx_jenkins.runner.runner.connection",
         ):
             patch = mock.patch(target, lambda *a: fake)
             patch.start()

@@ -1,6 +1,6 @@
 import unittest
 
-from apx_jenkins.client import Jenkins, JenkinsError, job_path, moment
+from apx_jenkins.client.client import Jenkins, JenkinsError, job_path, moment
 from tests.fake import FakeJenkins
 
 

@@ -8,8 +8,8 @@ from action_platform.mcp.annotations import READ_ONLY
 from action_platform.plugins import ci
 from pydantic import Field
 
-from apx_jenkins.models import Job
-from apx_jenkins.settings import SLUG, connect
+from apx_jenkins.client.models import Job
+from apx_jenkins.client.settings import SLUG, connect
 
 
 def register_tools(mcp: Any, options: Any) -> None:

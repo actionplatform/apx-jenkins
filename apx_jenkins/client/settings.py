@@ -7,7 +7,7 @@ from typing import Any, Optional
 
 from action_platform.plugins.options import FileOptions
 
-from apx_jenkins.client import Jenkins, JenkinsError, connection
+from apx_jenkins.client.client import Jenkins, JenkinsError, connection
 
 SLUG = "jenkins"
 KEYS = ("url", "user", "token")

@@ -15,7 +15,8 @@ from action_platform.core import destination
 from action_platform.core.exception import ActionPlatformError
 from action_platform.core.service_access import Http
 
-from apx_jenkins.models import Job
+from apx_jenkins.client.abc import JenkinsClient
+from apx_jenkins.client.models import Job
 
 LAST_BUILD = "lastBuild[number,result,building,timestamp,duration]"
 JOB = f"name,fullName,_class,color,url,{LAST_BUILD}"
@@ -148,7 +149,7 @@ def seconds(millis: Any) -> Optional[float]:
     return None if millis is None else round(int(millis) / 1000, 3)
 
 
-class Jenkins:
+class Jenkins(JenkinsClient):
     def __init__(self, http: JenkinsHttp) -> None:
         self.http = http
 

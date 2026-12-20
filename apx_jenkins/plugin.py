@@ -7,9 +7,9 @@ from typing import Any, Optional
 from action_platform.abc import Option, Plugin, Surface
 from action_platform.core.service_access import AccessError, AccessProvider
 
-from apx_jenkins import cli
-from apx_jenkins.access import JenkinsProvider
-from apx_jenkins.tools import register_tools
+from apx_jenkins.access.access import JenkinsProvider
+from apx_jenkins.tools import cli
+from apx_jenkins.tools.tools import register_tools
 
 
 class JenkinsPlugin(Plugin):

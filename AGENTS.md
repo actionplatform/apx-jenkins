@@ -12,7 +12,7 @@ Rules an agent or a contributor follows in this repository.
 - No comments inside function bodies; no test docstrings. Module docstrings say what the module is for.
 - `register` declares only: no I/O at import or in `register`. `access(options)` reads only `options`.
 - Never monkey-patch `action_platform.*`.
-- Talk to Jenkins through `client.JenkinsHttp` only, the runner included; tests drive `tests/fake.py`, never the network. The fake answers only what Jenkins answers.
+- Talk to Jenkins through `client.client.JenkinsHttp` only, the runner included; tests drive `tests/fake.py`, never the network. The fake answers only what Jenkins answers.
 - Tools and commands are read-only. `tests/live/` is read-only too and runs only with `AP_JENKINS_LIVE=1` and `AP_JENKINS_URL`, `AP_JENKINS_USER`, `AP_JENKINS_TOKEN` set.
 - Never print or commit a credential or a host.
 
