@@ -97,11 +97,13 @@ class JenkinsProvider(AccessProvider):
 
         if kind == "global":
             kind_roles, role, old = GLOBAL, g.level, op.previous
+
             if op.action != "remove":
                 self._ensure(GLOBAL, role, GLOBAL_PERMISSIONS[role])
         elif kind == "folder":
             kind_roles, role = ITEMS, folder_role(target, g.level)
             old = folder_role(target, op.previous) if op.previous else ""
+
             if op.action != "remove":
                 self._ensure(
                     ITEMS, role, FOLDER_PERMISSIONS[g.level], folder_pattern(target)
