@@ -10,7 +10,7 @@ from action_platform.core.service_access import (
 )
 from action_platform.testing.access import MemoryDirectory
 
-from apx_jenkins.access import JenkinsProvider, folder_pattern
+from apx_jenkins.access.access import JenkinsProvider, folder_pattern
 from tests.fake import FakeJenkins
 
 ANA = Person("ana@acme.dev", "u-ana", "Ana", "owner", ("platform",))

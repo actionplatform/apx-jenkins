@@ -13,7 +13,7 @@ from action_platform.core.service_access import (
     Op,
 )
 
-from apx_jenkins.client import connection
+from apx_jenkins.client.client import connection
 
 BASE = "role-strategy/strategy"
 GLOBAL = "globalRoles"

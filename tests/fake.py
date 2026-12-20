@@ -9,7 +9,7 @@ from typing import Any
 
 from action_platform.core.service_access import Response
 
-from apx_jenkins.client import JenkinsError, JenkinsHttp
+from apx_jenkins.client.client import JenkinsError, JenkinsHttp
 
 FOLDER = "com.cloudbees.hudson.plugins.folder.Folder"
 PIPELINE = "org.jenkinsci.plugins.workflow.job.WorkflowJob"

@@ -7,7 +7,7 @@ from typing import Any
 import typer
 from action_platform.cli.commands import ci as ci_cmd
 
-from apx_jenkins.settings import SLUG, connect
+from apx_jenkins.client.settings import SLUG, connect
 
 app = typer.Typer(help="Jenkins: jobs, builds, the queue.", no_args_is_help=True)
 options: Any | None = None

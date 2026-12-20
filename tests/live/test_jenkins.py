@@ -7,8 +7,8 @@ from action_platform.core.exception import ProviderError
 from action_platform.core.service_access import Access
 from action_platform.testing.access import MemoryDirectory
 
-from apx_jenkins.access import JenkinsProvider
-from apx_jenkins.client import Jenkins, connection
+from apx_jenkins.access.access import JenkinsProvider
+from apx_jenkins.client.client import Jenkins, connection
 from apx_jenkins.runner import JenkinsRunner
 
 URL, USER, TOKEN = (

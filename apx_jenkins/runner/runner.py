@@ -30,7 +30,7 @@ from action_platform.core.exception import (
 )
 from action_platform.core.service_access import Response
 
-from apx_jenkins.client import JenkinsHttp, connection, job_path, window
+from apx_jenkins.client.client import JenkinsHttp, connection, job_path, window
 
 BUILD = (
     "number,result,building,timestamp,duration,url,displayName,"
