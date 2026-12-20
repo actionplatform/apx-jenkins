@@ -22,7 +22,7 @@ Rules an agent or a contributor follows in this repository.
 
 ## Release
 
-`action-platform release <level>`; the tag publishes to PyPI; then a PR to `plugins-index` with the new `latest`.
+`releases_create` cuts the tag and the release and never publishes; the publish is a deploy of the `pypi` scope (`deployments_create`), which dispatches the `Package PyPI` workflow on the release tag; then a PR to `plugins-index` with the new `latest`.
 
 ## No AI references
 
