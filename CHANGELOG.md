@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.2.4 — 2026-12-20
+
+### Bug Fixes
+- align the platform.toml scope with the hosted platform (#24) (#25)
+- pass the app option to the ci commands (#26) (#27)
+
+### Refactoring
+- one package per context (#35) (#36)
+
+### Docs
+- **agents:** forbid AI references (#20) (#21)
+
+### CI
+- skip duplicated test jobs on release branches (#29) (#31)
+- publish to PyPI when a release tag is pushed (#28) (#30)
+
+### Chores
+- conform to the library standard (#33)
+- **platform:** declare scopes and the deploy target (#22)
+
 ## v0.2.3 — 2026-11-29
 
 ### Features
