@@ -11,8 +11,8 @@ import urllib.request
 from datetime import datetime, timezone
 from typing import Any, Iterator, Optional
 
-from action_platform.core import destination
 from action_platform.core.exception import ActionPlatformError
+from action_platform.core.security import destination
 from action_platform.core.service_access import Http
 
 from apx_jenkins.client.abc import JenkinsClient
