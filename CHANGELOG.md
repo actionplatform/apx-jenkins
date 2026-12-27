@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.5 — 2026-12-27
+
+### Bug Fixes
+- import destination from action_platform.core.security (#7) (#38)
+
 ## v0.2.4 — 2026-12-20
 
 ### Bug Fixes
